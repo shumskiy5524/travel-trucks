@@ -9,7 +9,6 @@
 
 .fieldGroup {
     margin-bottom: 40px;
-
 }
 
 .label {
@@ -22,6 +21,7 @@
 
 .inputWrapper {
     position: relative;
+    width: 100%;
 }
 
 .mapIcon {
@@ -63,7 +63,6 @@
 
 .filterBlock {
     margin-bottom: 32px;
-    
 }
 
 .blockTitle {
@@ -71,7 +70,6 @@
     font-weight: 600;
     color: #101828;
     margin: 0 0 16px 0;
-    
 }
 
 .optionsList {
@@ -127,7 +125,6 @@
     background-color: #728271;
 }
 
-
 .clearButton {
     width: 100%;
     height: 56px;
@@ -148,4 +145,38 @@
 .clearButton:hover {
     background-color: #F7F7F7;
     border-color: #101828;
+}
+
+/* MOBILE */
+@media (max-width: 1024px) {
+    .aside {
+        width: 100%;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .fieldGroup {
+        margin-bottom: 28px;
+    }
+
+    .mainSectionTitle {
+        margin-bottom: 20px;
+    }
+
+    .filterBlock {
+        margin-bottom: 24px;
+    }
+
+    .actionsBlock {
+        margin-top: 28px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .aside {
+        width: 100%;
+        min-width: 0;
+    }
 }

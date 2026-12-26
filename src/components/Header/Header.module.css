@@ -13,7 +13,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 0 64px;
-    /* px-16 */
     box-sizing: border-box;
     font-family: sans-serif;
 }
@@ -22,7 +21,6 @@
     font-size: 24px;
     font-weight: 700;
     letter-spacing: -0.025em;
-    /* tracking-tight */
     color: #101828;
     text-decoration: none;
 }
@@ -35,7 +33,6 @@
     display: flex;
     align-items: center;
     gap: 40px;
-    /* gap-10 */
 }
 
 .navLink {
@@ -50,12 +47,62 @@
     color: #E44848;
 }
 
-/* Модификатор для активной ссылки */
 .activeLink {
     color: #E44848;
 }
 
-/* Фейковый блок-заглушка для сохранения центровки nav */
 .spacer {
     width: 120px;
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 24px;
+    }
+
+    .nav {
+        gap: 24px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+    .header {
+        height: 64px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .nav {
+        gap: 16px;
+    }
+
+    .navLink {
+        font-size: 14px;
+    }
+
+    .spacer {
+        display: none;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
 }

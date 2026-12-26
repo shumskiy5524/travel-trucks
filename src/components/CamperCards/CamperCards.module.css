@@ -7,9 +7,9 @@
     background-color: #ffffff;
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
     font-family: "Inter", sans-serif;
-    
 }
 
 .card:hover {
@@ -26,12 +26,14 @@
     display: flex;
     flex-direction: column;
     flex: 1;
+    min-width: 0;
 }
 
 .headerRow {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+    gap: 12px;
     margin-bottom: 8px;
 }
 
@@ -41,6 +43,7 @@
     color: #101828;
     margin: 0;
     max-width: 70%;
+    min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -50,11 +53,13 @@
     font-size: 24px;
     font-weight: 600;
     color: #101828;
+    flex-shrink: 0;
 }
 
 .metaRow {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 16px;
     font-size: 16px;
     color: #101828;
@@ -83,7 +88,6 @@
     overflow: hidden;
 }
 
-
 .badgesRow {
     display: flex;
     flex-wrap: wrap;
@@ -110,6 +114,7 @@
 .locationWrapper {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 4px;
     color: #101828;
     font-size: 16px;
@@ -143,4 +148,107 @@
 
 .showMoreButton:hover {
     background-color: #728271;
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+    .card {
+        flex-direction: column;
+        gap: 20px;
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .image {
+        width: 100%;
+        height: 220px;
+        flex-shrink: 1;
+        border-radius: 12px;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .headerRow {
+        gap: 8px;
+    }
+
+    .title {
+        max-width: 100%;
+        font-size: 19px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .price {
+        font-size: 19px;
+    }
+
+    .metaRow {
+        gap: 10px;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .description {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .badgesRow {
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .badge {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .locationWrapper {
+        font-size: 14px;
+    }
+
+    .showMoreButton {
+        width: 100%;
+        max-width: 166px;
+    }
+}
+
+@media (max-width: 360px) {
+    .card {
+        padding: 12px;
+    }
+
+    .image {
+        height: 190px;
+    }
+
+    .title,
+    .price {
+        font-size: 17px;
+    }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+    .card {
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .image {
+        width: 240px;
+        height: 300px;
+        flex-shrink: 0;
+    }
+
+    .title,
+    .price {
+        font-size: 21px;
+    }
+
+    .badge {
+        padding: 10px 12px;
+        font-size: 14px;
+    }
 }
