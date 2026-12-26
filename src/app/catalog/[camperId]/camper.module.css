@@ -1,49 +1,66 @@
+/* =========================
+   BASE — MOBILE FIRST
+========================= */
+
 .pageWrapper {
     width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     background: #fff;
+    overflow-x: clip;
+}
+
+.pageWrapper * {
+    box-sizing: border-box;
 }
 
 .container {
+    width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 32px 40px;
+    padding: 24px 16px;
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 32px;
     font-family: "Inter", sans-serif;
+    min-width: 0;
 }
 
-
-/* ================= TOP ================= */
+/* TOP */
 
 .topGrid {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(350px, 1fr);
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
+    width: 100%;
+    min-width: 0;
 }
 
+.topGrid>* {
+    min-width: 0;
+    max-width: 100%;
+}
 
-/* ================= GALLERY ================= */
+/* GALLERY */
 
 .galleryWrapper {
     width: 100%;
+    min-width: 0;
 }
-
 
 .mainSwiper {
     width: 100%;
-    height: 420px;
-    border-radius: 24px;
+    max-width: 100%;
+    height: 260px;
+    border-radius: 20px;
     overflow: hidden;
 }
-
 
 .imageWrapper {
     position: relative;
     width: 100%;
-    height: 420px;
+    height: 260px;
 }
 
 .image {
@@ -55,38 +72,37 @@
 }
 
 .thumbSwiper {
-    margin-top: 16px;
+    margin-top: 12px;
     width: 100%;
-    height: 90px;
+    height: 72px;
+    min-width: 0;
 }
-
 
 .thumbImageWrapper {
     position: relative;
     width: 100%;
-    height: 90px;
-    border-radius: 12px;
+    height: 72px;
+    border-radius: 10px;
     overflow: hidden;
 }
 
-
-/* ================= INFO RIGHT ================= */
-
+/* INFO */
 
 .infoColumn {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
 }
-
 
 .title {
     margin: 0;
-    font-size: 26px;
-    line-height: 32px;
+    font-size: 22px;
+    line-height: 28px;
     color: #101828;
+    overflow-wrap: anywhere;
 }
-
 
 .metaInfo {
     display: flex;
@@ -96,13 +112,11 @@
     color: #475467;
 }
 
-
 .ratingWrapper {
     display: flex;
     align-items: center;
     gap: 8px;
 }
-
 
 .price {
     margin: 0;
@@ -111,17 +125,15 @@
     color: #101828;
 }
 
-
 .description {
     margin: 0;
     font-size: 15px;
     line-height: 22px;
     color: #667085;
+    overflow-wrap: anywhere;
 }
 
-
-/* ================= DETAILS ================= */
-
+/* DETAILS */
 
 .detailsTitle {
     margin-top: 10px;
@@ -129,61 +141,69 @@
     font-weight: 600;
 }
 
-
 .detailsList {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    width: 100%;
+    min-width: 0;
 }
-
 
 .detailsRow {
     display: flex;
     justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
     padding-bottom: 10px;
     border-bottom: 1px solid #eee;
     font-size: 14px;
 }
 
-
 .detailsValue {
     font-weight: 500;
 }
 
-
-/* ================= BOTTOM ================= */
-
+/* BOTTOM */
 
 .bottomGrid {
     display: grid;
-    grid-template-columns: 1fr 480px;
-    gap: 60px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
+    width: 100%;
+    min-width: 0;
 }
 
+.bottomGrid>* {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
 
-/* ================= REVIEWS ================= */
-
+/* REVIEWS */
 
 .reviewsList {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
 }
-
 
 .reviewItem {
     background: #f7f7f7;
     border-radius: 20px;
     padding: 24px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
-
-/* ================= FORM ================= */
-
+/* FORM */
 
 .bookingFormCard {
-    padding: 40px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px 16px;
     min-height: 430px;
 }
 
@@ -197,11 +217,14 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    width: 100%;
+    min-width: 0;
 }
-
 
 .inputField {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     height: 48px;
     padding: 0 16px;
     font-size: 14px;
@@ -209,7 +232,6 @@
     border-radius: 12px;
     background: #f7f7f7;
 }
-
 
 .submitButton {
     height: 48px;
@@ -221,30 +243,7 @@
     cursor: pointer;
 }
 
-
-/* ================= MOBILE ================= */
-
-
-@media (max-width: 900px) {
-
-    .topGrid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .bottomGrid {
-        grid-template-columns: 1fr;
-    }
-
-
-    .mainSwiper,
-    .imageWrapper {
-        height: 320px;
-    }
-
-}
-
-/* ================= IMAGE LIGHTBOX ================= */
+/* LIGHTBOX */
 
 .imageButton {
     position: absolute;
@@ -264,7 +263,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+    padding: 16px;
     background: rgba(0, 0, 0, 0.92);
 }
 
@@ -272,7 +271,7 @@
     position: relative;
     width: 100%;
     max-width: 1200px;
-    height: 85vh;
+    height: 75vh;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -290,7 +289,7 @@
 
 .lightboxClose {
     position: absolute;
-    top: -35px;
+    top: -40px;
     right: 0;
     z-index: 2;
     width: 44px;
@@ -309,13 +308,13 @@
     top: 50%;
     z-index: 2;
     transform: translateY(-50%);
-    width: 48px;
-    height: 48px;
+    width: 38px;
+    height: 38px;
     border: none;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.2);
     color: #fff;
-    font-size: 36px;
+    font-size: 28px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -329,11 +328,11 @@
 }
 
 .lightboxPrev {
-    left: 16px;
+    left: 4px;
 }
 
 .lightboxNext {
-    right: 16px;
+    right: 4px;
 }
 
 .lightboxCounter {
@@ -345,32 +344,115 @@
     font-size: 14px;
 }
 
-/* MOBILE LIGHTBOX */
+/* =========================
+   TABLET — 768px to 1024px
+========================= */
 
-@media (max-width: 600px) {
+@media (min-width: 768px) {
+
+    .container {
+        padding: 32px;
+        gap: 40px;
+    }
+
+    .topGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .mainSwiper,
+    .imageWrapper {
+        height: 320px;
+    }
+
+    .thumbSwiper,
+    .thumbImageWrapper {
+        height: 90px;
+    }
+
+    .thumbSwiper {
+        margin-top: 16px;
+    }
+
+    .infoColumn {
+        gap: 18px;
+    }
+
+    .title {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .bottomGrid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .bookingFormCard {
+        padding: 32px;
+    }
+
     .lightbox {
-        padding: 16px;
+        padding: 32px;
     }
 
     .lightboxContent {
-        height: 75vh;
+        height: 80vh;
     }
 
     .lightboxArrow {
-        width: 38px;
-        height: 38px;
-        font-size: 28px;
+        width: 48px;
+        height: 48px;
+        font-size: 36px;
     }
 
     .lightboxPrev {
-        left: 4px;
+        left: 16px;
     }
 
     .lightboxNext {
-        right: 4px;
+        right: 16px;
     }
 
     .lightboxClose {
-        top: -40px;
+        top: -35px;
+    }
+}
+
+/* =========================
+   DESKTOP — 1025px+
+========================= */
+
+@media (min-width: 1025px) {
+
+    .container {
+        padding: 32px 40px;
+    }
+
+    .topGrid {
+        grid-template-columns: minmax(0, 2fr) minmax(350px, 1fr);
+        gap: 40px;
+    }
+
+    .mainSwiper,
+    .imageWrapper {
+        height: 420px;
+    }
+
+    .bottomGrid {
+        grid-template-columns: minmax(0, 1fr) 480px;
+        gap: 60px;
+    }
+
+    .bookingFormCard {
+        padding: 40px;
+    }
+
+    .lightbox {
+        padding: 40px;
+    }
+
+    .lightboxContent {
+        height: 85vh;
     }
 }
